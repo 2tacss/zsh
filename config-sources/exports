@@ -1,0 +1,55 @@
+# Commons
+export XDG_CONFIG_HOME="$HOME/.config"
+export DOTS="$HOME/.config"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_DATA_HOME="$HOME/.local/share"
+
+# GPU
+#export LIBVA_DRIVERS_PATH=/usr/lib/x86_64-linux-gnu/dri
+export LIBVA_DRIVER_NAME=nvidia
+export NVD_BACKEND=direct
+export MOZ_DISABLE_RDD_SANDBOX=1
+#export MOZ_X11_EGL=1
+export __GL_GSYNC_ALLOWED=0
+export __GL_VRR_ALLOWED=0
+# For firefox
+export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu/:$LD_LIBRARY_PATH"
+
+# fcitx
+export XMODIFIERS=@im=fcitx
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export DefaultIMModule=fcitx
+
+# Python
+export PYTHONNOUSERSITE=1
+unset PYTHONPATH
+
+# Workspaces
+export SCRIPTS="$HOME/.local/bin"
+export DROPMAN="$HOME/workspace/cpp/dropmanager/src"
+export W_CPP="$HOME/workspace/cpp"
+export W_PYT="$HOME/workspace/python"
+export W_C="$HOME/workspace/c"
+export SHAPEQUAKE="$W_C/shapequake"
+export JOBOPS="$W_PYT/jobops/scripts"
+
+# THEMES
+export THEMES="$HOME/.config/themes"
+export THM_CONFIGURE="$THEMES/base/configure"
+export THM_STYLES="$THEMES/base/styles"
+export THM_CURRENT="$THEMES/current-theme"
+
+# Apps
+export ALACRITTY_CONFIG="$HOME/.config/themes/current-theme/alacritty.toml"
+export I3="$HOME/.config/i3"
+export CHEATSHEETS="$HOME/.config/cheatsheets"
+export W3M_DIR="$HOME/.config/w3m"
+export ZSHRC="$HOME/.config/zsh/zshrc"
+export ZSH="$HOME/.config/zsh/"
+export ALACRITTY="$HOME/.config/alacritty"
+# `$TMUX` used by tmux to reference server
+export TMUX_CONF="$HOME/.config/tmux"
+
+export GNUPGHOME="$HOME/.config/gpg"
+export PASSWORD_STORE_DIR="$HOME/.config/pass"

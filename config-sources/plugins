@@ -1,0 +1,32 @@
+source "$ZSH/plugins/zsh-defer/zsh-defer.plugin.zsh"
+
+fpath=($ZSH/plugins/zsh-completions/src $fpath)
+source "$ZSH/plugins/zsh-completions/zsh-completions.plugin.zsh"
+
+zsh-defer source "$ZSH/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+zsh-defer source "$ZSH/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+zsh-defer source "$ZSH/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"
+
+
+# ======================================
+# Zplug - Removed
+# ======================================
+#export ZPLUG_HOME="$HOME/.config/zplug"
+#source $ZPLUG_HOME/init.zsh
+#zplug "zsh-users/zsh-autosuggestions"
+#zplug "zsh-users/zsh-syntax-highlighting", defer:2
+#zplug "zsh-users/zsh-completions"
+#zplug "zsh-users/zsh-history-substring-search", defer:3
+#zplug "mafredri/zsh-async"
+#zplug "djui/alias-tips"
+#
+#if ! zplug check; then
+#    printf "Install zplug plugins? [y/N]: "
+#    if read -q; then
+#        echo; zplug install
+#    fi
+#fi
+#
+#zplug load
+
+

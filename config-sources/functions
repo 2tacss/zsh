@@ -1,0 +1,101 @@
+
+# Cusror Blinking
+# Cursor Type
+	# 1 block       blinking
+	# 2 block       no
+	# 3 underline   blinking
+	# 4 underline   no
+	# 5 |
+printf "\e[?25h\e[3 q"
+
+
+function _cursor_off() {
+	if [ -n "$TMUX" ]; then
+		printf "\ePtmux;\e\e[?25l\e\\"
+	else
+		printf "\e[?25l"
+	fi
+}
+
+function _zen_cursor_highlighter() {
+	_cursor_off
+	printf "\e[?25l"
+}
+
+reload_theme_assets() {
+    touch "$THM_CURRENT/alacritty.toml"
+
+    if [[ -n "$TMUX" ]]; then
+        tmux source-file "$THM_CURRENT/tmux.conf"
+    fi
+}
+
+#                        
+
+
+rmd() {
+	alacritty msg config "window.padding.x=500"
+	COLUMN=200 glow "$1" -p
+	alacritty msg config "window.padding.x=450"
+}
+
+zen() {
+	local window_id=$(xdotool getactivewindow)
+	local flag_file="/tmp/alacritty_zen_$window_id"
+
+	if [[ "$1" == "gdb" ]]; then
+		local width=$(xdotool getwindowgeometry $window_id | grep "Geometry" | awk '{print $2}' | cut -d'x' -f1)
+		local gdb_padding_x=$(( width * 8 / 100 ))
+		local gdb_padding_y=30
+
+		alacritty msg config --window-id "$window_id" "window.padding.x=$gdb_padding_x"
+		alacritty msg config --window-id "$window_id" "window.padding.y=$gdb_padding_y"
+		touch $flag_file
+		return
+	fi
+
+	if [[ ! -f "$flag_file" ]]; then
+		local width=$(xdotool getwindowgeometry $window_id | grep "Geometry" | awk '{print $2}' | cut -d'x' -f1)
+		local ratio
+		if (( width > 3000 )); then ratio=15; elif (( width > 1800 )); then ratio=10; elif (( width > 900 )); then ratio=5; else ratio=2; fi
+		local padding_x=500 
+		alacritty msg config --window-id "$window_id" "window.padding.x=500" "window.padding.y=80"
+		touch "$flag_file"
+	else
+		alacritty msg config --window-id "$window_id" "window.padding.x=20" "window.padding.y=20"
+		rm "$flag_file"
+	fi
+}
+
+gdb() {
+	local window_id=$(xdotool getactivewindow)
+	local flag_file="/tmp/alacritty_zen_$window_id"
+
+	zen gdb
+	command gdb "$@"
+
+	if [[ -f "$flag_file" ]]; then
+		rm "$flag_file"
+		zen
+	else
+		alacritty msg config --window-id "$window_id" "window.padding.x=20" "window.padding.y=20"
+	fi
+}
+
+if [[ "$ALACRITTY_WINDOW_ID" != "" ]]; then
+	local window_class=$(xprop -id $ALACRITTY_WINDOW_ID WM_CLASS | cut -d'"' -f4)
+	if [[ "$window_class" == "FloatMusicControl_Alacritty" ]]; then
+		#alacritty msg config --window-id "$ALACRITTY_WINDOW_ID" "window.padding.x=200" "window.padding.y=60" 2>/dev/null
+	fi
+fi
+
+# Aerc/Mailer: registered alias `mailer` in ~/.config/zsh/aliases
+function mailer() {
+    tmux rename-window "mailer" && tmux set-window-option automatic-rename off
+    aerc "$@"
+    tmux set-window-option automatic-rename on
+}
+
+# Created by `pipx` on 2026-02-27 16:34:31
+export PATH="$PATH:/home/vahamut/.local/bin"
+

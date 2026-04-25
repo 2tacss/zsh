@@ -1,0 +1,5 @@
+alias ls="$HOME/.local/bin/eza-wrapper"
+alias lls='/bin/ls'
+alias check='batcat'
+#alias aerc='mailer_aerc'
+alias newsboat='newsboat -C ~/.config/newsboat/config -u ~/.config/newsboat/urls -c ~/.config/newsboat/cache.db'

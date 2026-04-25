@@ -1,0 +1,1 @@
+/home/vahamut/.config/zsh/zshrc
